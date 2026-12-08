@@ -1,17 +1,17 @@
 import { Question } from '@/components/QuestionField';
 
 // Import lesson images
-import lesson1Image from '@/assets/lesson1.png';
-import lesson2Image from '@/assets/lesson2.png';
-import lesson3Image from '@/assets/lesson3.png';
-import lesson4Image from '@/assets/lesson4.png';
-import lesson5Image from '@/assets/lesson5.png';
-import lesson6Image from '@/assets/lesson6.png';
-import lesson7Image from '@/assets/lesson7.png';
+import lesson1Image from '@/assets/lesson1.jpg';
+import lesson2Image from '@/assets/lesson2.jpg';
+import lesson3Image from '@/assets/lesson3.jpg';
+import lesson4Image from '@/assets/lesson4.jpg';
+import lesson5Image from '@/assets/lesson5.jpg';
+import lesson6Image from '@/assets/lesson6.jpg';
 
 export interface LessonSection {
   title: string;
   content: string;
+  interactive?: 'test-ruptura';
 }
 
 export interface Lesson {
@@ -36,14 +36,14 @@ export const lessonQuestions: Record<number, Question[]> = {
       min: 0,
       max: 365,
       icon: '📅',
-      required: true
+      required: false
     },
     {
       id: 'motivo_principal',
       type: 'radio',
       question: '¿Cuál fue el motivo principal de la ruptura?',
       icon: '💔',
-      required: true,
+      required: false,
       options: [
         { label: 'Hay otro hombre involucrado', value: 'otro_hombre' },
         { label: 'Falta de atención de mi parte', value: 'falta_atencion' },
@@ -56,7 +56,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       type: 'radio',
       question: '¿Ella respondió tu último mensaje?',
       icon: '💬',
-      required: true,
+      required: false,
       options: [
         { label: 'Sí, respondió normalmente', value: 'si' },
         { label: 'No, me dejó en visto', value: 'no' },
@@ -68,7 +68,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       type: 'radio',
       question: '¿Hay otro hombre en escena actualmente?',
       icon: '👤',
-      required: true,
+      required: false,
       options: [
         { label: 'Sí, estoy seguro', value: 'si' },
         { label: 'No, no hay nadie', value: 'no' },
@@ -81,8 +81,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Cuál es tu objetivo principal al tomar este curso?',
       placeholder: 'Escribe con honestidad qué esperas lograr...',
       icon: '🎯',
-      required: true,
-      minLength: 10,
+      required: false,
       maxLength: 500
     }
   ],
@@ -92,7 +91,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       type: 'radio',
       question: '¿Con qué frecuencia tienes contacto con ella actualmente?',
       icon: '📱',
-      required: true,
+      required: false,
       options: [
         { label: 'Todos los días', value: 'diario' },
         { label: 'Varias veces por semana', value: 'semanal' },
@@ -105,7 +104,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       type: 'radio',
       question: '¿Cuál gatillo emocional crees que es más relevante para tu situación?',
       icon: '🎯',
-      required: true,
+      required: false,
       options: [
         { label: 'Escasez Emocional - Hacerme desear', value: 'escasez' },
         { label: 'Nostalgia Controlada - Revivir momentos', value: 'nostalgia' },
@@ -118,8 +117,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Qué acciones tomarás en los próximos 30 días basándote en lo aprendido?',
       placeholder: 'Describe al menos 3 acciones concretas que implementarás...',
       icon: '📋',
-      required: true,
-      minLength: 30,
+      required: false,
       maxLength: 500
     }
   ],
@@ -130,8 +128,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Cómo sería tu mensaje de primer contacto ideal?',
       placeholder: 'Escribe el mensaje que enviarías siguiendo los principios de esta lección...',
       icon: '✉️',
-      required: true,
-      minLength: 20,
+      required: false,
       maxLength: 300
     },
     {
@@ -139,7 +136,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       type: 'radio',
       question: '¿Cuándo planeas hacer el primer contacto?',
       icon: '⏰',
-      required: true,
+      required: false,
       options: [
         { label: 'Después de completar el contacto cero (21-30 días)', value: 'despues_contacto_cero' },
         { label: 'Esta semana', value: 'esta_semana' },
@@ -153,7 +150,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       type: 'radio',
       question: '¿Cuál es tu nivel de confianza para escalar la comunicación?',
       icon: '📊',
-      required: true,
+      required: false,
       options: [
         { label: 'Muy confiado - Estoy listo', value: 'muy_confiado' },
         { label: 'Algo confiado - Necesito practicar', value: 'algo_confiado' },
@@ -166,8 +163,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Cuál será tu estrategia para escalar gradualmente?',
       placeholder: 'Describe cómo planeas pasar de mensajes casuales a conversaciones más profundas...',
       icon: '📈',
-      required: true,
-      minLength: 30,
+      required: false,
       maxLength: 500
     }
   ],
@@ -178,8 +174,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Cuáles son las objeciones que crees que ella podría tener?',
       placeholder: 'Lista las posibles objeciones y cómo planeas manejarlas...',
       icon: '🛡️',
-      required: true,
-      minLength: 30,
+      required: false,
       maxLength: 500
     },
     {
@@ -187,7 +182,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       type: 'radio',
       question: '¿Qué tanto has cambiado desde la ruptura?',
       icon: '🔄',
-      required: true,
+      required: false,
       options: [
         { label: 'Mucho - He trabajado en mí mismo significativamente', value: 'mucho' },
         { label: 'Algo - He hecho algunos cambios', value: 'algo' },
@@ -202,8 +197,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Cómo le propondrías verse en persona?',
       placeholder: 'Describe el mensaje o la forma en que le pedirías una cita...',
       icon: '🎭',
-      required: true,
-      minLength: 20,
+      required: false,
       maxLength: 400
     },
     {
@@ -212,7 +206,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Cuál sería el lugar ideal para el reencuentro?',
       placeholder: 'Ej: Un café tranquilo donde tuvimos buenos momentos...',
       icon: '📍',
-      required: true,
+      required: false,
       maxLength: 200
     }
   ],
@@ -223,8 +217,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Qué cambios permanentes te comprometes a mantener?',
       placeholder: 'Lista los cambios que harás para que la relación funcione esta vez...',
       icon: '🌟',
-      required: true,
-      minLength: 50,
+      required: false,
       maxLength: 600
     },
     {
@@ -233,8 +226,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Cómo visualizas tu relación en 1 año si todo sale bien?',
       placeholder: 'Describe tu visión del futuro juntos...',
       icon: '🔮',
-      required: true,
-      minLength: 30,
+      required: false,
       maxLength: 500
     },
     {
@@ -243,8 +235,7 @@ export const lessonQuestions: Record<number, Question[]> = {
       question: '¿Cuál es la lección más importante que aprendiste de este curso?',
       placeholder: 'Reflexiona sobre el aprendizaje más valioso...',
       icon: '💡',
-      required: true,
-      minLength: 20,
+      required: false,
       maxLength: 400
     }
   ]
@@ -346,38 +337,8 @@ Entender este motivo es crucial porque significa que necesitas convertirte en es
       },
       {
         title: "1.3 Test de Diagnóstico Interactivo",
-        content: `Es momento de hacer un ejercicio de auto-reflexión. Responde honestamente a las siguientes preguntas en tu mente:
-
-**Pregunta 1:** En los últimos meses de la relación, ¿cuántas veces iniciaste planes emocionantes o sorpresas?
-- A) Regularmente, siempre buscaba formas de sorprenderla
-- B) Ocasionalmente, cuando me acordaba
-- C) Rara vez o nunca
-
-**Pregunta 2:** ¿Cómo reaccionabas cuando ella expresaba una opinión diferente a la tuya?
-- A) Debatíamos sanamente y respetaba su punto de vista
-- B) Generalmente cedía para evitar conflictos
-- C) Me frustraba o me cerraba emocionalmente
-
-**Pregunta 3:** ¿Qué porcentaje de tu tiempo libre dedicabas a la relación vs. a ti mismo?
-- A) 50/50, mantenía un balance saludable
-- B) 70/30 a favor de la relación
-- C) Prácticamente todo mi tiempo era para ella
-
-**Pregunta 4:** ¿Cómo describirían tus amigos tu actitud durante la relación?
-- A) Seguías siendo el mismo de siempre
-- B) Cambiaste un poco, pero mantenías tu esencia
-- C) Te perdiste completamente en la relación
-
-**Pregunta 5:** ¿Con qué frecuencia te cuidabas físicamente (ejercicio, vestimenta, higiene) comparado con cuando la conociste?
-- A) Igual o mejor que antes
-- B) Un poco menos, pero aceptable
-- C) Mucho menos, me dejé ir
-
-**Si la mayoría de tus respuestas fueron C:** Tu principal problema fue la pérdida de valor percibido y la falta de desafío.
-
-**Si la mayoría fueron B:** Caíste en la monotonía y la inconsistencia emocional.
-
-**Si la mayoría fueron A pero aún así terminaron:** El problema puede ser más profundo, relacionado con compatibilidad fundamental o factores externos.`
+        interactive: 'test-ruptura',
+        content: `Es momento de mirarte con honestidad. Responde las 5 preguntas pensando en los últimos meses de la relación. Al final verás qué patrón pesó más en tu ruptura.`
       },
       {
         title: "1.4 Análisis de Tu Situación: El Primer Paso",
@@ -385,7 +346,7 @@ Entender este motivo es crucial porque significa que necesitas convertirte en es
 
 No te sientas mal por lo que descubriste. La mayoría de los hombres cometen estos errores porque nadie les enseñó cómo funcionan realmente las dinámicas de una relación. No es tu culpa, pero ahora es tu responsabilidad corregirlo.
 
-**Lo que acabas de hacer es más de lo que el 90% de los hombres harán jamás.** Ellos seguirán repitiendo los mismos patrones, perdiendo relación tras relación, preguntándose por qué las mujeres "siempre los dejan".
+**Lo que acabas de hacer es más de lo que la mayoría de los hombres hará jamás.** Ellos seguirán repitiendo los mismos patrones, perdiendo relación tras relación, preguntándose por qué las mujeres "siempre los dejan".
 
 Tú ahora tienes claridad. Y esa claridad es el fundamento sobre el cual construiremos tu estrategia de reconquista.
 
@@ -1296,130 +1257,91 @@ Cada día es una oportunidad de demostrar que esta vez es diferente. No te duerm
   },
   {
     id: 7,
-    title: "⚠️ ADVERTENCIA CRÍTICA",
-    subtitle: "Lo que viene después: tu futuro depende de esto",
-    icon: "⚠️",
-    image: lesson7Image,
-    imagePlaceholder: "[IMAGEN: Ilustración de un camino con bifurcaciones, una lleva al éxito y otra a la recaída, con una flecha apuntando al Módulo 2 como el camino correcto.]",
+    title: "Después del Sí: Cómo No Volver a Perderla",
+    subtitle: "Las 5 trampas después de volver y cómo evitar cada una",
+    icon: "🏡",
+    imagePlaceholder: "",
     sections: [
       {
-        title: "7.1 Por Qué Muchos Fallan Aquí",
-        content: `**La trampa de la comodidad que destruye todo.**
+        title: "7.1 Por Qué la Segunda Vez es Más Frágil",
+        content: `Cuando ella vuelve, no vuelve en cero. Vuelve con la memoria de todo lo que la hizo irse, y con una pregunta que no te va a decir en voz alta: **"¿Esta vez va a ser distinto?"**
 
-Has completado el Módulo 1. Has aplicado las estrategias. Quizás ya estás viendo resultados positivos, o quizás ya reconquistaste a tu ex. **Pero aquí es donde la mayoría de los hombres fallan espectacularmente.**
+Durante las primeras semanas, ella va a estar atenta a cada detalle. Un grito, una ausencia, un ataque de celos, y su cabeza va a decir: "Lo sabía. Es el mismo de siempre."
 
-El patrón es siempre el mismo:
-1. Ella regresa
-2. Él se relaja ("misión cumplida")
-3. Poco a poco, vuelve a los viejos hábitos
-4. Ella empieza a dudar de nuevo
-5. La relación se deteriora
-6. Ruptura 2.0 (generalmente peor que la primera)
+Por eso esta lección es tan importante como las anteriores. **La reconquista te dio una segunda oportunidad. Lo que hagas ahora decide si la aprovechas.**
 
-**¿Por qué sucede esto?**
-
-Porque la reconquista es solo **la mitad de la batalla**. Hacer que regrese es relativamente fácil comparado con mantenerla. La primera requiere unas semanas de esfuerzo intenso. La segunda requiere un cambio fundamental en quién eres y cómo manejas las relaciones.
-
-**La estadística que debes conocer:**
-
-El 73% de las parejas que vuelven después de una ruptura terminan separándose de nuevo dentro del primer año. La razón principal: **vuelven a los mismos patrones que causaron la ruptura original.**
-
-Tú no tienes que ser parte de esa estadística. Pero para evitarlo, necesitas herramientas que van más allá de lo que aprendiste en este módulo.`
+La buena noticia: si llegaste hasta aquí, ya tienes las herramientas. Solo tienes que seguir usándolas cuando el miedo a perderla haya pasado.`
       },
       {
-        title: "7.2 Los 7 Gatillos Avanzados (Teaser)",
-        content: `En el Módulo 1 aprendiste los 3 gatillos básicos: Escasez, Nostalgia y Transformación. Estos son poderosos para reconquistar. **Pero para mantenerla obsesionada contigo a largo plazo, existen 7 gatillos mucho más profundos.**
+        title: "7.2 Las 5 Trampas y su Antídoto",
+        content: `**Trampa 1: Volver a la rutina de antes**
+Las primeras semanas todo es nuevo. Después, la vida normal regresa: el trabajo, las cuentas, el cansancio. Si todo vuelve a ser igual que antes, ella vuelve a sentir lo mismo que antes.
+**Antídoto:** un momento a solas con ella cada semana, aunque sea un café en casa sin celulares. Algo pequeño, pero que nunca se suspende.
 
-Estos gatillos avanzados operan a un nivel subconsciente más profundo. No solo despiertan interés; **crean adicción emocional**. Cuando los dominas, ella no solo quiere estar contigo; siente que **necesita** estar contigo.
+**Trampa 2: "Ya volvió, ya está"**
+Dejas de esforzarte porque sientes que ganaste. Ella lo nota enseguida: "volvió a ser el de antes".
+**Antídoto:** sigue haciendo lo que la trajo de vuelta. Los detalles, la calma, tu propia vida. No eran una táctica: eran el hombre que ella eligió.
 
-**Lo que estos gatillos pueden hacer:**
+**Trampa 3: Las heridas que no se hablaron**
+Si nunca hablaron de lo que pasó, el resentimiento sale en cada discusión.
+**Antídoto:** una conversación tranquila sobre lo que pasó (ver 7.3), donde tú escuchas más de lo que hablas.
 
-✅ Hacer que ella te vea como su "alma gemela" irremplazable
-✅ Crear una conexión tan profunda que pensar en dejarte le cause dolor
-✅ Mantener la pasión y la atracción a niveles altos durante años
-✅ Prevenir que otros hombres sean una amenaza real
-✅ Convertirla en tu mayor admiradora y defensora
+**Trampa 4: Volver a los celos o al control**
+El miedo a perderla otra vez puede hacerte revisar, preguntar, controlar. Es lo que más rápido la aleja de nuevo.
+**Antídoto:** cuando sientas el impulso, escríbelo en tus notas y no actúes. Si la inseguridad no se calma, habla con un profesional.
 
-**Un adelanto de lo que incluyen:**
-
-- El Gatillo del Vacío Emocional
-- El Gatillo de la Inversión Progresiva
-- El Gatillo del Líder Protector
-- El Gatillo de la Unpredictibilidad Controlada
-- Y más...
-
-Cada uno de estos gatillos tiene técnicas específicas de aplicación, scripts probados y ejemplos de la vida real. Son el siguiente nivel en la maestría de las relaciones.`
+**Trampa 5: Tú das y ella se acomoda (o al revés)**
+Si uno pone toda la energía y el otro solo recibe, tarde o temprano aparece el cansancio.
+**Antídoto:** hablen de lo que cada uno necesita. Pide lo que necesitas con calma, sin reproche: "Me gustaría que…" en lugar de "Tú nunca…".`
       },
       {
-        title: "7.3 Las 5 Trampas Comunes Post-Reconquista (Teaser)",
-        content: `Incluso si aplicas todo lo que aprendiste en este módulo perfectamente, existen trampas que pueden destruir tu relación recién reconstruida. Estas trampas son sutiles, y la mayoría de los hombres caen en ellas sin darse cuenta.
+        title: "7.3 Cómo Hablar de lo que Pasó (sin Reabrir la Herida)",
+        content: `Esta conversación es necesaria, pero tiene que hacerse bien. Elige un momento tranquilo, no después de una discusión y nunca con alcohol de por medio.
 
-**Trampa 1: La Recaída en la Rutina**
-Después de unas semanas, la emoción inicial se desvanece. Si no sabes cómo mantener la novedad, la monotonía regresa y ella empieza a dudar de nuevo.
+**Las reglas:**
+- Ella habla primero y tú escuchas sin interrumpir
+- No te defiendes, no explicas, no dices "pero tú también"
+- Reconoces lo que te toca con frases cortas: "Tienes razón, te fallé en eso"
+- Le preguntas qué necesita para sentirse segura ahora
+- Terminas la conversación con un abrazo, no con un acuerdo firmado
 
-**Trampa 2: El Síndrome del "Ya Ganó"**
-Crees que porque regresó, el trabajo terminó. Dejas de esforzarte, dejas de cortejarte, y ella lo nota. "Volvió a ser el de antes", piensa.
+**Frases que ayudan:**
+✅ "Quiero entender cómo te sentiste."
+✅ "No te voy a pedir que lo olvides. Te voy a demostrar que no se repite."
+✅ "¿Qué necesitas de mí para sentirte tranquila?"
 
-**Trampa 3: La Sombra del Pasado**
-Aunque intentes no hablar de la ruptura, los resentimientos y heridas no procesadas salen a la superficie. Sin las herramientas correctas, estos fantasmas destruyen la relación desde adentro.
+**Frases que hunden:**
+❌ "Ya pasó, dejémoslo atrás."
+❌ "¿Hasta cuándo me lo vas a recordar?"
+❌ "Yo también sufrí mucho."
 
-**Trampa 4: El Tercer Jugador**
-Otros hombres no desaparecen cuando ella vuelve contigo. Sin las estrategias correctas, siempre serás vulnerable a que aparezca alguien que "ofrece más".
-
-**Trampa 5: La Inversión Desequilibrada**
-Tú sigues esforzándote mientras ella se acomoda. Este desequilibrio genera resentimiento y eventualmente, otra ruptura.
-
-Cada una de estas trampas tiene soluciones específicas que se enseñan en el siguiente nivel.`
+Si el tema vuelve a salir otras veces, es normal. Cada vez que lo manejas con calma, la herida se cierra un poco más.`
       },
       {
-        title: "7.4 Qué Necesitas Saber para Evitar el Fracaso",
-        content: `**La verdad incómoda que pocos quieren escuchar:**
+        title: "7.4 Pequeños Hábitos que Mantienen la Conexión",
+        content: `Las relaciones no se pierden por un gran error. Se pierden por muchos días en que nadie hizo nada. Estos hábitos son simples, pero sostenidos en el tiempo cambian todo:
 
-El conocimiento que tienes hasta ahora es suficiente para dar los primeros pasos. Pero las relaciones no son un "hack" rápido. Son un skill que requiere desarrollo continuo.
-
-Los hombres que tienen éxito a largo plazo con las mujeres no son los que "nacieron con el don". Son los que estudiaron, practicaron y dominaron los principios de la atracción, la conexión y la dinámica relacional.
-
-**Lo que este módulo te dio:**
-- Las bases para reconquistar
-- Los primeros gatillos emocionales
-- Estrategias para los primeros días
-- Un plan de acción inicial
-
-**Lo que aún necesitas:**
-- Gatillos avanzados para mantener la atracción
-- Técnicas para manejar conflictos sin destruir la relación
-- Estrategias para ser irremplazable a largo plazo
-- Herramientas para mantener tu valor percibido constantemente
-- Frameworks para comunicación efectiva
-- Métodos para prevenir la infidelidad y la pérdida de interés
-
-Sin estas herramientas, estás construyendo una casa sobre cimientos inestables. Puede que se mantenga por un tiempo, pero eventualmente, se derrumbará.`
+- **Un mensaje sin motivo durante el día.** "Me acordé de ti" o algo que te hizo reír. Diez segundos.
+- **Saludarla de verdad.** Cuando llegas a casa, deja el celular y salúdala mirándola a los ojos.
+- **Escuchar sin arreglar.** Cuando te cuenta un problema, pregúntale si quiere un consejo o solo que la escuches.
+- **Un plan nuevo al mes.** Un lugar distinto, una comida que nunca probaron, un paseo. La novedad mantiene viva la atracción.
+- **Tu propia vida.** Tus amigos, tu salud, tu fe, tus metas. Ella se enamoró de un hombre con vida propia, no de alguien que gira a su alrededor.
+- **Agradecer en voz alta.** Lo que ella hace por la casa, por los hijos, por ti. Que nunca vuelva a sentirse invisible.`
       },
       {
-        title: "7.5 El Siguiente Paso: Tu Futuro Depende de Ello",
-        content: `Has llegado al final del Módulo 1. Esto ya te pone por delante del 90% de los hombres que nunca buscan ayuda o educación sobre sus relaciones.
+        title: "7.5 Tu Plan para los Primeros 90 Días",
+        content: `**Días 1 a 30: Seguridad**
+Ella necesita sentir que es distinto. Cero celos, cero gritos, cero reproches. Tengan la conversación de la sección 7.3 cuando haya un momento tranquilo.
 
-Pero estar por delante no es suficiente si quieres resultados reales y duraderos.
+**Días 31 a 60: Conexión**
+Instala los hábitos de la sección 7.4. Un momento a solas cada semana, un plan nuevo al mes. Vuelvan a reírse juntos.
 
-**Tienes dos caminos:**
+**Días 61 a 90: Futuro**
+Hablen de lo que quieren construir: un viaje, un proyecto, una meta para la familia. Tener algo por delante une más que mirar hacia atrás.
 
-**Camino A:** Aplicar lo que aprendiste aquí y esperar que sea suficiente. Quizás funcione por un tiempo. Quizás ella regrese. Pero sin las herramientas avanzadas, estarás siempre un paso detrás, reaccionando a los problemas en lugar de prevenirlos.
+**Y cuando tengas dudas,** vuelve a esta app: los mensajes del Paquete 4 (Resolución de Conflictos) y la guía "Qué NUNCA decir" sirven también dentro de la relación.
 
-**Camino B:** Continuar tu educación con el Módulo 2: Protocolo de Dominancia. Dominar los 7 Gatillos Avanzados. Aprender las estrategias que mantienen a las mujeres obsesionadas por años. Convertirte en el tipo de hombre que nunca tiene que preocuparse por perder a su mujer porque sabe exactamente cómo mantenerla fascinada.
-
-**El Módulo 2 incluye:**
-- Los 7 Gatillos Avanzados explicados en detalle
-- Scripts de poder para cada situación
-- Técnicas de dominancia emocional ética
-- Estrategias anti-ruptura probadas
-- Frameworks de comunicación que previenen conflictos
-- Y mucho más...
-
-**Tu inversión en el Módulo 2 no es un gasto; es un seguro.** Un seguro contra volver a pasar por el dolor de una ruptura. Un seguro para tu felicidad relacional a largo plazo.
-
-**El siguiente paso está en tus manos.**
-
-Cuando estés listo para llevar tu juego al siguiente nivel, el Módulo 2 estará esperándote.`
+Llegaste al final del Módulo 1. No es poca cosa: muchos hombres nunca se detienen a mirar qué pasó y a hacer algo distinto. Tú lo hiciste.`
       }
     ]
   }

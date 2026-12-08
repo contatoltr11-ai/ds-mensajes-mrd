@@ -19,6 +19,8 @@ const Header = ({ showLogout = true }: HeaderProps) => {
 
   // Show back button when not on main dashboard
   const showBackButton = location.pathname !== '/dashboard' && location.pathname !== '/';
+  const m1Paths = ['/lesson', '/diagnostico', '/mensajes', '/respuestas', '/nunca-decir'];
+  const backTo = m1Paths.some((p) => location.pathname.startsWith(p)) ? '/modulo1' : '/dashboard';
 
   return (
     <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-lg border-b border-border">
@@ -27,7 +29,8 @@ const Header = ({ showLogout = true }: HeaderProps) => {
           <div className="flex items-center gap-2">
             {showBackButton && (
               <button
-                onClick={() => navigate('/dashboard')}
+                onClick={() => navigate(backTo)}
+                aria-label="Volver"
                 className="p-2 -ml-2 hover:bg-muted rounded-lg transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -39,7 +42,7 @@ const Header = ({ showLogout = true }: HeaderProps) => {
             >
               <span className="text-2xl">💙</span>
               <span className="font-display font-bold text-lg">
-                <span className="text-primary">MRD</span> RECONQUISTA PLUS
+                <span className="text-primary">PRP</span> RECONQUISTA PLUS
               </span>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, AlertCircle, Calendar } from 'lucide-react';
 
@@ -27,9 +27,10 @@ interface QuestionFieldProps {
   onChange: (value: string) => void;
   showError?: boolean;
   index: number;
+  feedback?: ReactNode;
 }
 
-const QuestionField = ({ question, value, onChange, showError, index }: QuestionFieldProps) => {
+const QuestionField = ({ question, value, onChange, showError, index, feedback }: QuestionFieldProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const isAnswered = value.trim().length > 0;
   const hasError = showError && !isAnswered && question.required !== false;
@@ -184,7 +185,7 @@ const QuestionField = ({ question, value, onChange, showError, index }: Question
                   Mínimo {question.minLength - value.length} caracteres más
                 </span>
               ) : (
-                <span className="text-success">✓ Longitud válida</span>
+                <span className="text-success">{value.length > 0 ? '✓ Guardado' : ''}</span>
               )}
               <span>{value.length}/{question.maxLength || 500}</span>
             </div>
@@ -209,7 +210,17 @@ const QuestionField = ({ question, value, onChange, showError, index }: Question
 
       {/* Answered Feedback */}
       <AnimatePresence>
-        {isAnswered && !hasError && (
+        {isAnswered && !hasError && feedback && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="mt-3"
+          >
+            {feedback}
+          </motion.div>
+        )}
+        {isAnswered && !hasError && !feedback && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -217,7 +228,7 @@ const QuestionField = ({ question, value, onChange, showError, index }: Question
             className="flex items-center gap-2 mt-3 text-success"
           >
             <Check className="w-4 h-4" />
-            <span className="text-sm font-medium">✓ Respondida</span>
+            <span className="text-sm font-medium">✓ Guardada</span>
           </motion.div>
         )}
       </AnimatePresence>

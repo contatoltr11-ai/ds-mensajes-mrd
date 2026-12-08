@@ -8,80 +8,6 @@ import ProgressBar from '@/components/ProgressBar';
 import { getUser, isAuthenticated, isOnboardingComplete } from '@/lib/storage';
 import { useEffect } from 'react';
 
-interface ModulePurchaseModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  moduleNumber: 2;
-  title: string;
-  description: string;
-  price: string;
-}
-
-const HOTMART_LINKS = {
-  2: 'https://pay.hotmart.com/D100233207O?off=hgjszxx1',
-};
-
-const ModulePurchaseModal = ({ isOpen, onClose, moduleNumber, title, description, price }: ModulePurchaseModalProps) => {
-  if (!isOpen) return null;
-
-  const handlePurchase = () => {
-    window.open(HOTMART_LINKS[moduleNumber], '_blank');
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        className="bg-card rounded-2xl p-6 md:p-8 max-w-md w-full shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="text-center">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
-            <Unlock className="w-8 h-8 text-primary" />
-          </div>
-          
-          <h2 className="font-display text-2xl font-bold mb-2">
-            🔓 {title}
-          </h2>
-          
-          <p className="text-muted-foreground mb-6">
-            {description}
-          </p>
-
-          <div className="bg-muted/50 rounded-xl p-4 mb-6">
-            <p className="text-3xl font-bold text-primary">{price}</p>
-            <p className="text-sm text-muted-foreground">Acceso de por vida</p>
-          </div>
-
-          <div className="space-y-3">
-            <button
-              onClick={handlePurchase}
-              className="btn-primary w-full py-4 text-lg"
-            >
-              Desbloquear Ahora
-            </button>
-            
-            <button
-              onClick={onClose}
-              className="btn-secondary w-full"
-            >
-              Después
-            </button>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-};
-
 interface ModuleCardProps {
   moduleNumber: number;
   title: string;
@@ -228,7 +154,6 @@ const ModuleCard = ({
 const Dashboard = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(getUser());
-  const [purchaseModal, setPurchaseModal] = useState<{ isOpen: boolean; module: 2 } | null>(null);
 
   useEffect(() => {
     if (!isAuthenticated()) {
@@ -247,8 +172,8 @@ const Dashboard = () => {
   const modules = [
     {
       number: 1,
-      title: 'MRD RECONQUISTA',
-      description: 'Aprende los fundamentos de la reconquista en 7 lecciones prácticas y efectivas.',
+      title: 'PRP · Mensajes Inteligentes',
+      description: 'Tus mensajes listos para copiar, el diagnóstico de tu caso y las 7 lecciones con Sophia.',
       isUnlocked: true,
       progress: user.modulo_1_progreso,
       icon: <Sparkles className="w-7 h-7" />,
@@ -283,29 +208,12 @@ const Dashboard = () => {
   };
 
   const features = [
-    '7 lecciones por módulo',
-    'Contenido científico y probado',
+    'Mensajes listos para copiar en cada situación',
+    'Diagnóstico personalizado de tu caso',
+    '7 lecciones prácticas con Sophia Sánchez',
     'Acceso de por vida',
-    'Comunidad exclusiva (Módulo 3)',
   ];
 
-  const testimonials = [
-    { 
-      text: 'El Módulo 1 (MRD RECONQUISTA) me dio esperanza y cambió todo. Me ayudó bastante el protocolo MRD, tanto que ahora tengo claridad absoluta sobre mis pasos.', 
-      author: 'Juan M.',
-      highlight: 'Protocolo MRD'
-    },
-    { 
-      text: 'Los scripts me han ayudado mucho, facilitó demais a minha reconquista, facilitó demais a minha comunicación con ella. Los scripts exactos funcionan increíblemente bien.', 
-      author: 'Carlos R.',
-      highlight: 'Scripts Exactos'
-    },
-    { 
-      text: 'Los Módulos 1 y 2 disponibles me han ayudado enormemente. El Protocolo MRD y los Scripts Exactos funcionan a la perfección.', 
-      author: 'Roberto P.',
-      highlight: 'MRD + Scripts'
-    },
-  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -367,48 +275,11 @@ const Dashboard = () => {
             </div>
           </motion.section>
 
-          {/* Testimonials Section */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-          >
-            <h2 className="font-display text-xl font-semibold mb-6">Testimonios</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {testimonials.map((testimonial, index) => (
-                <div key={index} className="card-premium">
-                  <div className="flex items-start gap-3">
-                    <div className="text-warning text-2xl">⭐</div>
-                    <div>
-                      <p className="text-sm mb-2 leading-relaxed">
-                        "{testimonial.text}"
-                      </p>
-                      <p className="text-xs text-muted-foreground mb-2">— {testimonial.author}</p>
-                      <span className="inline-block text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
-                        {testimonial.highlight}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.section>
         </div>
       </main>
 
       <Footer />
 
-      {/* Purchase Modal */}
-      {purchaseModal && (
-        <ModulePurchaseModal
-          isOpen={purchaseModal.isOpen}
-          onClose={() => setPurchaseModal(null)}
-          moduleNumber={purchaseModal.module}
-          title='Protocolo 89: Scripts Exactos'
-          description='Scripts Exactos Para Reconquistarla'
-          price='$17'
-        />
-      )}
     </div>
   );
 };

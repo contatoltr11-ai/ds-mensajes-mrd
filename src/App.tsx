@@ -13,6 +13,10 @@ import Lesson from "./pages/Lesson";
 import Module2Lesson from "./pages/Module2Lesson";
 import Module3Lesson from "./pages/Module3Lesson";
 import NotFound from "./pages/NotFound";
+import Diagnostico from "./pages/Diagnostico";
+import Mensajes from "./pages/Mensajes";
+import Respuestas from "./pages/Respuestas";
+import NuncaDecir from "./pages/NuncaDecir";
 
 const queryClient = new QueryClient();
 
@@ -20,7 +24,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
-      <Sonner />
+      <Sonner position="top-center" />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
@@ -28,6 +32,11 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/modulo1" element={<Module1Dashboard />} />
           <Route path="/lesson/:id" element={<Lesson />} />
+          <Route path="/diagnostico" element={<Diagnostico />} />
+          <Route path="/mensajes" element={<Mensajes />} />
+          <Route path="/mensajes/:pack" element={<Mensajes />} />
+          <Route path="/respuestas" element={<Respuestas />} />
+          <Route path="/nunca-decir" element={<NuncaDecir />} />
           <Route path="/modulo2" element={<Module2Dashboard />} />
           <Route path="/modulo2/lesson/:id" element={<Module2Lesson />} />
           <Route path="/modulo3" element={<Module3Dashboard />} />

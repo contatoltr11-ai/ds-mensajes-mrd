@@ -4,8 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle, Download, FileText } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Module3UpsellModal from '@/components/Module3UpsellModal';
-import Module3MidUpsellModal from '@/components/Module3MidUpsellModal';
 import { getUser, updateUser, isAuthenticated, UserData } from '@/lib/storage';
 import { 
   getModule2LessonById, 
@@ -20,8 +18,6 @@ const Module2Lesson = () => {
   const lessonId = parseInt(id || '1');
   
   const [user, setUser] = useState<UserData | null>(getUser());
-  const [showUpsell, setShowUpsell] = useState(false);
-  const [showMidUpsell, setShowMidUpsell] = useState(false);
   const [isCompleting, setIsCompleting] = useState(false);
 
   const lesson = getModule2LessonById(lessonId);
@@ -93,19 +89,6 @@ const Module2Lesson = () => {
         setUser(updatedUser);
       }
       
-      // Show mid-upsell after lesson 5
-      if (lessonId === 5 && !user.modulo_3_liberado) {
-        setTimeout(() => {
-          setShowMidUpsell(true);
-        }, 1500);
-      }
-      
-      // Show upsell after lesson 6 (80% progress)
-      if (lessonId === 6 && !user.modulo_3_liberado) {
-        setTimeout(() => {
-          setShowUpsell(true);
-        }, 1500);
-      }
     }
     
     setTimeout(() => {
@@ -371,15 +354,6 @@ const Module2Lesson = () => {
 
       <Footer />
 
-      <Module3UpsellModal 
-        isOpen={showUpsell} 
-        onClose={() => setShowUpsell(false)} 
-      />
-
-      <Module3MidUpsellModal
-        isOpen={showMidUpsell}
-        onClose={() => setShowMidUpsell(false)}
-      />
     </div>
   );
 };
