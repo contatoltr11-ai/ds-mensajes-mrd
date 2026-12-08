@@ -17,6 +17,7 @@ import Diagnostico from "./pages/Diagnostico";
 import Mensajes from "./pages/Mensajes";
 import Respuestas from "./pages/Respuestas";
 import NuncaDecir from "./pages/NuncaDecir";
+import Acceso from "./pages/Acceso";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,8 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/modulo1" element={<Module1Dashboard />} />
           <Route path="/lesson/:id" element={<Lesson />} />
+          <Route path="/acceso" element={<Acceso />} />
+          <Route path="/acceso-completo" element={<Acceso completo />} />
           <Route path="/diagnostico" element={<Diagnostico />} />
           <Route path="/mensajes" element={<Mensajes />} />
           <Route path="/mensajes/:pack" element={<Mensajes />} />
